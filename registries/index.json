@@ -1,0 +1,180 @@
+{
+  "generatedAt": "2026-12-03T07:47:40.706648+00:00",
+  "total": 6,
+  "items": [
+    {
+      "id": "PA-001",
+      "title": "极简工业产品棚拍质感",
+      "summary": "中性暖灰无缝背景与顶侧漫反射柔光，锁定精密金属与哑光材质的商业主图出图标准。",
+      "kind": "prompt-composer",
+      "facets": {
+        "domain": "视觉提示词",
+        "category": "商业产品",
+        "difficulty": "进阶"
+      },
+      "tags": [
+        "棚拍质感",
+        "商业海报",
+        "1:1构图"
+      ],
+      "related": [
+        "PA-002",
+        "SCR-001"
+      ],
+      "updatedAt": "2026-12-03",
+      "metrics": {
+        "tokens": 168,
+        "vars": 3
+      },
+      "cover": {
+        "thumbUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+        "fullUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=90",
+        "aspectRatio": "16:10",
+        "alt": "极简工业产品棚拍主图样张"
+      }
+    },
+    {
+      "id": "PA-002",
+      "title": "清水混凝土与自然斜射光影",
+      "summary": "强调建筑结构尺度与下午四点低角度自然光影，适用于生成式建筑方案推演与空间叙事汇报。",
+      "kind": "prompt-composer",
+      "facets": {
+        "domain": "视觉提示词",
+        "category": "建筑空间",
+        "difficulty": "进阶"
+      },
+      "tags": [
+        "建筑渲染",
+        "自然光影",
+        "两点透视"
+      ],
+      "related": [
+        "PA-001",
+        "PA-003"
+      ],
+      "updatedAt": "2026-12-03",
+      "metrics": {
+        "tokens": 184,
+        "vars": 3
+      },
+      "cover": {
+        "thumbUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+        "fullUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=90",
+        "aspectRatio": "16:10",
+        "alt": "现代极简清水混凝土建筑光影样张"
+      }
+    },
+    {
+      "id": "PA-003",
+      "title": "电影感叙事分镜关键帧",
+      "summary": "锁定景别、运镜方向、胶片颗粒与色温对比的连续分镜模板，保障多镜头视觉一致性。",
+      "kind": "prompt-composer",
+      "facets": {
+        "domain": "视觉提示词",
+        "category": "分镜关键帧",
+        "difficulty": "高阶"
+      },
+      "tags": [
+        "视频分镜",
+        "电影光影",
+        "16:9画幅"
+      ],
+      "related": [
+        "PA-002",
+        "PA-004"
+      ],
+      "updatedAt": "2026-12-03",
+      "metrics": {
+        "tokens": 192,
+        "vars": 3
+      },
+      "cover": {
+        "thumbUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
+        "fullUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=90",
+        "aspectRatio": "16:10",
+        "alt": "电影感暗调环境光影分镜样张"
+      }
+    },
+    {
+      "id": "PA-004",
+      "title": "高级编辑风静物与材质研究",
+      "summary": "面向品牌视觉画册的微距材质静物构图，突出纸张纤维、陶瓷釉面与金属拉丝的真实触感。",
+      "kind": "prompt-composer",
+      "facets": {
+        "domain": "视觉提示词",
+        "category": "品牌视觉",
+        "difficulty": "基础"
+      },
+      "tags": [
+        "材质研究",
+        "画册静物",
+        "极简构图"
+      ],
+      "related": [
+        "PA-001",
+        "PA-003"
+      ],
+      "updatedAt": "2026-12-03",
+      "metrics": {
+        "tokens": 154,
+        "vars": 3
+      },
+      "cover": {
+        "thumbUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80",
+        "fullUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=90",
+        "aspectRatio": "16:10",
+        "alt": "极简材质与光影静物研究样张"
+      }
+    },
+    {
+      "id": "SCR-001",
+      "title": "反常识数据开场钩子",
+      "summary": "用违背直觉的行业真实数据在前 3 秒打破观众惯性，迅速建立专业权威并引出核心论点。",
+      "kind": "text-template",
+      "facets": {
+        "domain": "口播结构",
+        "category": "开场钩子",
+        "difficulty": "基础"
+      },
+      "tags": [
+        "开场3秒",
+        "数据锚点",
+        "完播率"
+      ],
+      "related": [
+        "SCR-002",
+        "PA-001"
+      ],
+      "updatedAt": "2026-12-03",
+      "metrics": {
+        "chars": 74,
+        "estSeconds": 16
+      }
+    },
+    {
+      "id": "SCR-002",
+      "title": "痛点复现 + 三步工程解法",
+      "summary": "先精准复现受众高频受挫瞬间，再以「去冗余、建契约、闭环验证」三步交付可落地方法论。",
+      "kind": "text-template",
+      "facets": {
+        "domain": "口播结构",
+        "category": "干货拆解",
+        "difficulty": "进阶"
+      },
+      "tags": [
+        "干货教学",
+        "三段式",
+        "高收藏"
+      ],
+      "related": [
+        "SCR-001",
+        "PA-002"
+      ],
+      "updatedAt": "2026-12-03",
+      "metrics": {
+        "chars": 150,
+        "estSeconds": 33
+      }
+    }
+  ]
+}

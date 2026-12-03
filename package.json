@@ -1,0 +1,16 @@
+{
+  "name": "jiyu-kb-workbench",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "技域 (JIYU) — Dual-Surface GitHub Knowledge Base (Brand Showcase + Knowledge & MCP Workbench)",
+  "scripts": {
+    "build:registry": "node scripts/build-registry.mjs",
+    "validate:registry": "node scripts/build-registry.mjs --validate-only",
+    "mcp:start": "node mcp-server/server.mjs",
+    "dev": "npx serve ."
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

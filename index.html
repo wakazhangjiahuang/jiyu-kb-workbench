@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>技域 JIYU — 可复现的视觉提示词与结构化知识档案库</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg" />
+  <style>
+    :root {
+      --bg-paper: #F7F6F3;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFEDE8;
+      --ink-primary: #18181B;
+      --ink-secondary: #52525B;
+      --ink-muted: #71717A;
+      --line: #E2E0D8;
+      --line-strong: #C9C6BC;
+      --accent: #C83214;
+      --accent-soft: rgba(200, 50, 20, 0.08);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max-w: 1240px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(247, 246, 243, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-lockup img { height: 34px; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 13px; color: var(--ink-secondary); }
+    .nav-links a:hover { color: var(--ink-primary); }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: 4px; font-size: 13px; font-weight: 500;
+      border: 1px solid var(--line-strong); background: var(--bg-surface); color: var(--ink-primary);
+      cursor: pointer; transition: border-color 120ms ease-out, background 120ms ease-out;
+    }
+    .btn:hover { border-color: var(--ink-primary); }
+    .btn-primary { background: var(--ink-primary); border-color: var(--ink-primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* Hero: 7:5 Asymmetric Editorial Grid */
+    .hero { padding: 72px 0 64px; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: end; }
+    .eyebrow {
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 20px; display: block;
+    }
+    .hero-title {
+      font-size: clamp(34px, 4.4vw, 54px); font-weight: 700; line-height: 1.14;
+      letter-spacing: -0.025em; max-width: 18ch; margin-bottom: 24px;
+    }
+    .hero-lead {
+      font-size: 16px; color: var(--ink-secondary); max-width: 52ch; margin-bottom: 32px;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-frame {
+      border: 1px solid var(--line); background: var(--bg-surface); padding: 10px;
+    }
+    .hero-frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .hero-caption {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; font-size: 11px; color: var(--ink-muted);
+    }
+
+    /* Section Shell */
+    .section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+      margin-bottom: 36px; flex-wrap: wrap;
+    }
+    .section-num { font-size: 11px; color: var(--accent); letter-spacing: 0.1em; display: block; margin-bottom: 8px; }
+    .section-title { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 6px 12px; font-size: 12px; border: 1px solid var(--line-strong);
+      background: transparent; color: var(--ink-secondary); border-radius: 4px; cursor: pointer;
+    }
+    .pill:hover { border-color: var(--ink-primary); color: var(--ink-primary); }
+    .pill.active { background: var(--ink-primary); border-color: var(--ink-primary); color: #FFFFFF; }
+
+    /* Section 01: Asymmetric Editorial Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .specimen-card {
+      background: var(--bg-surface); border: 1px solid var(--line);
+      display: flex; flex-direction: column; cursor: pointer;
+      transition: border-color 120ms ease-out;
+    }
+    .specimen-card:hover { border-color: var(--ink-primary); }
+    .specimen-card.featured { grid-column: span 2; display: grid; grid-template-columns: 7fr 5fr; }
+    .specimen-media { background: var(--bg-subtle); overflow: hidden; }
+    .specimen-media img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .specimen-card.featured .specimen-media img { aspect-ratio: 16 / 9; }
+    .specimen-body { padding: 20px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .specimen-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-muted); }
+    .specimen-title { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+    .specimen-summary { font-size: 14px; color: var(--ink-secondary); }
+    .specimen-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-muted);
+    }
+
+    /* Section 02: Live Specimen Lab (A/B Compare + Variable Composer) */
+    .lab-grid { display: grid; grid-template-columns: 6fr 6fr; gap: 36px; align-items: start; }
+    .compare-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 10;
+      border: 1px solid var(--line); overflow: hidden; background: var(--bg-subtle); user-select: none;
+    }
+    .compare-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .compare-top { clip-path: inset(0 50% 0 0); }
+    .compare-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #FFFFFF; pointer-events: none; }
+    .compare-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+    .compare-meta {
+      display: flex; justify-content: space-between; margin-top: 10px; font-size: 11px; color: var(--ink-muted);
+    }
+    .composer-panel { background: var(--bg-surface); border: 1px solid var(--line); padding: 24px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; color: var(--ink-secondary); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid var(--line-strong);
+      border-radius: 4px; background: var(--bg-paper); color: var(--ink-primary);
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); background: #FFFFFF; }
+    .prompt-output {
+      margin-top: 16px; padding: 16px; background: var(--bg-paper); border: 1px solid var(--line);
+      font-size: 13px; line-height: 1.7; white-space: pre-wrap;
+    }
+    .hl { background: var(--accent-soft); color: var(--accent); padding: 0 4px; font-weight: 500; }
+
+    /* Section 03: Evidence & Delivery Contract */
+    .contract-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .contract-item { border-top: 2px solid var(--ink-primary); padding-top: 16px; }
+    .contract-item h3 { font-size: 15px; font-weight: 600; margin: 8px 0; }
+    .contract-item p { font-size: 13px; color: var(--ink-secondary); }
+
+    /* Footer */
+    .site-footer { padding: 48px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: var(--ink-primary); color: #FFFFFF; padding: 8px 16px; border-radius: 4px;
+      font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 150ms ease; z-index: 90;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .lab-grid, .specimen-card.featured { grid-template-columns: 1fr; }
+      .specimen-card.featured { grid-column: span 1; }
+      .gallery-grid, .contract-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand-lockup">
+        <img src="./assets/brand/jiyu-logo-light.svg" alt="技域 JIYU" />
+      </a>
+      <nav class="nav-links">
+        <a href="#specimens">样张档案</a>
+        <a href="#lab">在线试炼</a>
+        <a href="#contract">交付标准</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn" href="./workbench/">知识库与 MCP 台</a>
+        <button class="btn btn-primary" id="btnCloneTop">获取完整资产库</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow mono" id="heroEyebrow">ARCHIVE 01 · VERIFIED PRODUCTION ASSETS</span>
+        <h1 class="hero-title" id="heroTitle">把一次性的灵感，沉淀为可复现的工程资产。</h1>
+        <p class="hero-lead" id="heroLead">每一条提示词、口播结构与分镜方案均经过真实生产环境验证。基于 Git 仓库版本化存储，对外呈现极简品牌画廊，对内通过 MCP 协议直连 Gemini、ChatGPT 与本地 Agent。</p>
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" id="btnCloneHero">克隆完整资产库</button>
+          <a class="btn" href="./workbench/">打开知识检索与 MCP 台 →</a>
+        </div>
+      </div>
+      <div class="hero-frame">
+        <img id="heroImg" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=85" alt="技域基准样张" />
+        <div class="hero-caption mono">
+          <span id="heroSpecimenId">SPECIMEN PA-001</span>
+          <span>100% GIT-DRIVEN · ZERO WATERMARK</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="specimens">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-num mono">01 / SPECIMEN ARCHIVE</span>
+          <h2 class="section-title">实测样张与结构资产</h2>
+        </div>
+        <div class="filter-pills" id="categoryPills"></div>
+      </div>
+      <div class="gallery-grid" id="specimenGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="lab">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-num mono">02 / LIVE SPECIMEN LAB</span>
+          <h2 class="section-title">A/B 变体对照与变量实时合成</h2>
+        </div>
+        <div class="mono" style="font-size:12px;color:var(--ink-muted);" id="labActiveId">ACTIVE: PA-001</div>
+      </div>
+      <div class="lab-grid">
+        <div>
+          <div class="compare-wrap">
+            <img id="cmpB" alt="Variant B" />
+            <img id="cmpA" class="compare-top" alt="Variant A" />
+            <div class="compare-line" id="cmpLine"></div>
+            <input type="range" min="0" max="100" value="50" class="compare-range" id="cmpRange" />
+          </div>
+          <div class="compare-meta mono">
+            <span id="cmpLabelA">A: 基准样张</span>
+            <span>拖拽中线对比</span>
+            <span id="cmpLabelB">B: 变体样张</span>
+          </div>
+        </div>
+        <div class="composer-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <strong id="labTitle" style="font-size:16px;">--</strong>
+            <button class="btn" id="btnCopyLink" style="padding:5px 10px;font-size:12px;">复制深链</button>
+          </div>
+          <div id="labForm"></div>
+          <div class="prompt-output mono" id="labOutput"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+            <span class="mono" style="font-size:11px;color:var(--ink-muted);" id="labMetrics">--</span>
+            <button class="btn btn-primary" id="btnCopyPrompt">复制合成结果</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contract">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-num mono">03 / DELIVERY CONTRACT</span>
+          <h2 class="section-title">资产交付与自动化标准</h2>
+        </div>
+      </div>
+      <div class="contract-grid">
+        <div class="contract-item">
+          <span class="mono" style="font-size:11px;color:var(--accent);">01</span>
+          <h3>单一数据源（SSOT）</h3>
+          <p>所有提示词与文案统一维护在 GitHub <code>domains/</code>，一次提交同步刷新展示页、工作台与 MCP 服务。</p>
+        </div>
+        <div class="contract-item">
+          <span class="mono" style="font-size:11px;color:var(--accent);">02</span>
+          <h3>CI 契约门禁校验</h3>
+          <p>GitHub Actions 自动校验字段完整性、ID 唯一性与跨资产关联死链，零脏数据上线。</p>
+        </div>
+        <div class="contract-item">
+          <span class="mono" style="font-size:11px;color:var(--accent);">03</span>
+          <h3>直连 Gemini 与 GPT</h3>
+          <p>仓库内置 OpenAPI Schema 与 Skill 规范，支持 Gemini 与 ChatGPT 一键检索、归档并生成合规资产。</p>
+        </div>
+        <div class="contract-item">
+          <span class="mono" style="font-size:11px;color:var(--accent);">04</span>
+          <h3>零依赖极速托管</h3>
+          <p>纯静态构建产物直出 GitHub Pages，首屏无臃肿框架阻塞，原生支持自定义品牌域名。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img src="./assets/brand/jiyu-logo-light.svg" alt="技域" style="height:28px;" />
+        <span class="mono" style="font-size:11px;color:var(--ink-muted);" id="footerMeta">REV.2026.12</span>
+      </div>
+      <div style="display:flex;gap:16px;font-size:13px;color:var(--ink-secondary);">
+        <a href="./workbench/">知识检索与 MCP 台</a>
+        <a id="footerRepoLink" href="https://github.com/wakazhangjiahuang" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="./registries/bundle.js"></script>
+  <script>
+    const S = { config: null, items: [], details: {}, category: '全部', activeId: null, vars: {} };
+
+    async function init() {
+      try {
+        const [cRes, iRes] = await Promise.all([fetch('./workbench.config.json'), fetch('./registries/index.json')]);
+        if (!cRes.ok || !iRes.ok) throw new Error('fallback');
+        S.config = await cRes.json();
+        S.items = (await iRes.json()).items || [];
+      } catch {
+        if (window.__JIYU_BOOTSTRAP__) {
+          S.config = window.__JIYU_BOOTSTRAP__.config;
+          S.items = window.__JIYU_BOOTSTRAP__.index.items;
+          S.details = window.__JIYU_BOOTSTRAP__.items;
+        }
+      }
+      applyBrand();
+      const params = new URLSearchParams(location.search);
+      const visualItems = S.items.filter(i => i.cover);
+      S.activeId = params.get('specimen') || (visualItems[0]?.id || S.items[0]?.id);
+      renderPills();
+      renderGallery();
+      if (S.activeId) selectSpecimen(S.activeId);
+    }
+
+    function applyBrand() {
+      const b = S.config.brand;
+      document.getElementById('footerMeta').textContent = `${b.versionTag} · ${b.repo}`;
+      document.getElementById('footerRepoLink').href = `https://github.com/${b.repo}`;
+      if (S.config.showcase) {
+        document.getElementById('heroEyebrow').textContent = S.config.showcase.heroEyebrow;
+        document.getElementById('heroTitle').textContent = S.config.showcase.heroTitle;
+        document.getElementById('heroLead').textContent = S.config.showcase.heroLead;
+      }
+    }
+
+    async function loadDetail(id) {
+      if (S.details[id]) return S.details[id];
+      const res = await fetch(`./registries/items/${id}.json`);
+      const data = await res.json();
+      S.details[id] = data;
+      return data;
+    }
+
+    function renderPills() {
+      const cats = ['全部', ...new Set(S.items.map(i => i.facets.category))];
+      const el = document.getElementById('categoryPills');
+      el.innerHTML = '';
+      for (const c of cats) {
+        const btn = document.createElement('button');
+        btn.className = `pill ${S.category === c ? 'active' : ''}`;
+        btn.textContent = c;
+        btn.onclick = () => { S.category = c; renderPills(); renderGallery(); };
+        el.appendChild(btn);
+      }
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('specimenGrid');
+      grid.innerHTML = '';
+      const filtered = S.items.filter(i => S.category === '全部' || i.facets.category === S.category);
+      filtered.forEach((item, idx) => {
+        const card = document.createElement('article');
+        const isFeatured = idx === 0 && item.cover;
+        card.className = `specimen-card ${isFeatured ? 'featured' : ''}`;
+        const mediaHtml = item.cover ? `<div class="specimen-media"><img src="${item.cover.thumbUrl}" alt="${item.cover.alt}" loading="lazy" /></div>` : '';
+        const metric = item.metrics?.estSeconds ? `${item.metrics.estSeconds}s 口播` : `${item.metrics?.tokens || 0} tokens`;
+        card.innerHTML = `
+          ${mediaHtml}
+          <div class="specimen-body">
+            <div>
+              <div class="specimen-meta mono"><span>${item.id} · ${item.facets.category}</span><span>${metric}</span></div>
+              <h3 class="specimen-title" style="margin:10px 0 8px;">${item.title}</h3>
+              <p class="specimen-summary">${item.summary}</p>
+            </div>
+            <div class="specimen-foot mono">
+              <span>${(item.tags || []).slice(0, 3).join(' / ')}</span>
+              <span style="color:var(--accent);">在试炼台打开 →</span>
+            </div>
+          </div>
+        `;
+        card.onclick = () => { selectSpecimen(item.id); document.getElementById('lab').scrollIntoView({ behavior: 'smooth' }); };
+        grid.appendChild(card);
+      });
+    }
+
+    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    async function selectSpecimen(id) {
+      S.activeId = id;
+      const d = await loadDetail(id);
+      S.vars = {};
+      for (const v of (d.variables || [])) S.vars[v.key] = v.defaultValue;
+
+      document.getElementById('labActiveId').textContent = `ACTIVE: ${d.id} · ${d.facets.domain}`;
+      document.getElementById('labTitle').textContent = d.title;
+
+      const g0 = d.gallery?.[0];
+      const g1 = d.gallery?.[1] || g0;
+      if (g0) {
+        document.getElementById('cmpA').src = g0.fullUrl;
+        document.getElementById('cmpB').src = g1.fullUrl;
+        document.getElementById('cmpLabelA').textContent = `A: ${g0.label}`;
+        document.getElementById('cmpLabelB').textContent = `B: ${g1.label}`;
+      }
+
+      const form = document.getElementById('labForm');
+      form.innerHTML = '';
+      for (const v of (d.variables || [])) {
+        const wrap = document.createElement('div'); wrap.className = 'field';
+        wrap.innerHTML = `<label>${v.label} <span class="mono" style="color:var(--ink-muted)">{{${v.key}}}</span></label>`;
+        let ctrl;
+        if (v.type === 'select') {
+          ctrl = document.createElement('select');
+          for (const opt of v.options) {
+            const o = document.createElement('option'); o.value = opt; o.textContent = opt;
+            if (S.vars[v.key] === opt) o.selected = true;
+            ctrl.appendChild(o);
+          }
+        } else {
+          ctrl = document.createElement('input'); ctrl.value = S.vars[v.key] || '';
+        }
+        ctrl.oninput = (e) => { S.vars[v.key] = e.target.value; renderOutput(d); };
+        wrap.appendChild(ctrl); form.appendChild(wrap);
+      }
+      renderOutput(d);
+    }
+
+    function renderOutput(d) {
+      let html = esc(d.body), plain = d.body;
+      for (const v of (d.variables || [])) {
+        const val = S.vars[v.key] ?? v.defaultValue;
+        html = html.replaceAll(`{{${v.key}}}`, `<span class="hl">${esc(val)}</span>`);
+        plain = plain.replaceAll(`{{${v.key}}}`, val);
+      }
+      document.getElementById('labOutput').innerHTML = html;
+      const chars = plain.replace(/\s+/g, '').length;
+      document.getElementById('labMetrics').textContent = d.kind === 'text-template'
+        ? `${chars} 字 · 预计口播 ${Math.max(3, Math.round(chars / 4.5))} 秒`
+        : `${plain.length} chars · ~${Math.round(plain.length / 3.5)} tokens`;
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function copyClone() {
+      const cmd = `git clone https://github.com/${S.config.brand.repo}.git`;
+      navigator.clipboard.writeText(cmd);
+      toast(`已复制克隆命令: ${cmd}`);
+    }
+
+    document.getElementById('btnCloneTop').onclick = copyClone;
+    document.getElementById('btnCloneHero').onclick = copyClone;
+    document.getElementById('btnCopyLink').onclick = () => {
+      const url = `${location.origin}${location.pathname}?specimen=${S.activeId}#lab`;
+      navigator.clipboard.writeText(url);
+      toast('已复制当前样张深链 URL');
+    };
+    document.getElementById('btnCopyPrompt').onclick = async () => {
+      const d = await loadDetail(S.activeId);
+      let plain = d.body;
+      for (const v of (d.variables || [])) plain = plain.replaceAll(`{{${v.key}}}`, S.vars[v.key] ?? v.defaultValue);
+      navigator.clipboard.writeText(plain);
+      toast('已复制合成结果');
+    };
+    document.getElementById('cmpRange').oninput = (e) => {
+      const v = e.target.value;
+      document.getElementById('cmpA').style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+      document.getElementById('cmpLine').style.left = `${v}%`;
+    };
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "id": "PA-003",
+  "title": "电影感叙事分镜关键帧",
+  "summary": "锁定景别、运镜方向、胶片颗粒与色温对比的连续分镜模板，保障多镜头视觉一致性。",
+  "kind": "prompt-composer",
+  "facets": {
+    "domain": "视觉提示词",
+    "category": "分镜关键帧",
+    "difficulty": "高阶"
+  },
+  "tags": [
+    "视频分镜",
+    "电影光影",
+    "16:9画幅"
+  ],
+  "related": [
+    "PA-002",
+    "PA-004"
+  ],
+  "updatedAt": "2026-12-03",
+  "metrics": {
+    "tokens": 192,
+    "vars": 3
+  },
+  "cover": {
+    "thumbUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
+    "fullUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=90",
+    "aspectRatio": "16:10",
+    "alt": "电影感暗调环境光影分镜样张"
+  },
+  "body": "Cinematic film still of {{scene}}, framed as {{shot}}. Lighting and color palette: {{mood}}. Consistent character design reference, subtle 35mm film grain, anamorphic depth of field, atmospheric haze, 16:9 widescreen single frame, zero subtitles, zero watermark.",
+  "variables": [
+    {
+      "key": "scene",
+      "label": "核心场景",
+      "type": "text",
+      "defaultValue": "暮色微雨的石板长街与远处暖光"
+    },
+    {
+      "key": "shot",
+      "label": "景别运镜",
+      "type": "select",
+      "defaultValue": "中近景缓慢推镜",
+      "options": [
+        "中近景缓慢推镜",
+        "过肩双人对话镜头",
+        "全景定场镜头"
+      ]
+    },
+    {
+      "key": "mood",
+      "label": "光影色调",
+      "type": "select",
+      "defaultValue": "冷青暗调配暖色点缀",
+      "options": [
+        "冷青暗调配暖色点缀",
+        "高对比逆光剪影",
+        "柔和晨雾低饱和"
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "label": "基准样张",
+      "fullUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=90",
+      "thumbUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "label": "远景环境定场变体",
+      "fullUrl": "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1600&q=90",
+      "thumbUrl": "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1600&q=90"
+    }
+  ],
+  "sourcePath": "domains/prompt-atlas/pa-003.md"
+}

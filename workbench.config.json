@@ -1,0 +1,37 @@
+{
+  "brand": {
+    "name": "技域",
+    "enName": "JIYU",
+    "tagline": "可复现的视觉提示词与结构化知识档案库",
+    "repo": "wakazhangjiahuang/jiyu-kb-workbench",
+    "pagesUrl": "https://wakazhangjiahuang.github.io/jiyu-kb-workbench",
+    "versionTag": "REV.2026.12",
+    "accentColor": "#C83214",
+    "logoLight": "assets/brand/jiyu-logo-light.svg",
+    "logoDark": "assets/brand/jiyu-logo-dark.svg"
+  },
+  "facets": [
+    {
+      "key": "domain",
+      "label": "知识域",
+      "type": "single"
+    },
+    {
+      "key": "category",
+      "label": "资产分类",
+      "type": "single"
+    },
+    {
+      "key": "difficulty",
+      "label": "复杂度",
+      "type": "single"
+    }
+  ],
+  "showcase": {
+    "heroEyebrow": "ARCHIVE 01 · VERIFIED PRODUCTION ASSETS",
+    "heroTitle": "把一次性的灵感，沉淀为可复现的工程资产。",
+    "heroLead": "每一条提示词、口播结构与分镜方案均经过真实生产环境验证。基于 Git 仓库版本化存储，对外呈现极简品牌画廊，对内通过 MCP 协议直连 Gemini、ChatGPT 与本地 Agent。",
+    "ctaPrimaryLabel": "克隆完整资产库",
+    "ctaSecondaryLabel": "进入知识检索与 MCP 台"
+  }
+}

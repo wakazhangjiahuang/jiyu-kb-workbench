@@ -1,0 +1,63 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "技域 (JIYU) Knowledge Base Read API",
+    "description": "Zero-backend static JSON API served directly from GitHub Pages for ChatGPT Custom GPT Actions.",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://wakazhangjiahuang.github.io/jiyu-kb-workbench",
+      "description": "Replace with your GitHub Pages or custom domain URL"
+    }
+  ],
+  "paths": {
+    "/registries/index.json": {
+      "get": {
+        "operationId": "getRegistryIndex",
+        "summary": "List all assets in the 技域 knowledge base",
+        "responses": {
+          "200": {
+            "description": "Compiled registry index",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/registries/items/{id}.json": {
+      "get": {
+        "operationId": "getAssetDetail",
+        "summary": "Get full detail, template body, and variables of a specific asset by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Asset ID such as PA-001 or SCR-001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Full asset detail JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

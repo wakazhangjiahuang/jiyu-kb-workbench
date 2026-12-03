@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>技域 JIYU — 知识检索与 MCP 控制台</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
+  <style>
+    :root {
+      --bg-canvas: #FAFAFA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F4F4F5;
+      --border-subtle: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --text-primary: #18181B;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+      --accent: #C83214;
+      --accent-soft: rgba(200, 50, 20, 0.08);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 4px;
+    }
+    [data-theme="dark"] {
+      --bg-canvas: #09090B;
+      --bg-surface: #111113;
+      --bg-subtle: #18181B;
+      --border-subtle: #27272A;
+      --border-strong: #3F3F46;
+      --text-primary: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent: #E04424;
+      --accent-soft: rgba(224, 68, 36, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans); background: var(--bg-canvas); color: var(--text-primary);
+      font-size: 13px; line-height: 1.5; height: 100vh; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    .topbar {
+      height: 50px; flex-shrink: 0; background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 16px; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .brand img { height: 28px; display: block; }
+    .badge {
+      font-size: 10px; padding: 2px 6px; border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); color: var(--text-muted);
+    }
+    .tabs { display: flex; gap: 4px; }
+    .tab {
+      background: transparent; border: 1px solid transparent; padding: 5px 10px;
+      border-radius: var(--radius); font-size: 12px; color: var(--text-secondary); cursor: pointer;
+    }
+    .tab:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .tab.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 500; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .search-box {
+      display: flex; align-items: center; gap: 6px; background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 4px 8px; width: 220px;
+    }
+    .search-box:focus-within { border-color: var(--accent); background: var(--bg-surface); }
+    .search-box input { border: none; background: transparent; outline: none; width: 100%; font-size: 12px; }
+    .btn {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius);
+      padding: 5px 10px; font-size: 12px; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--bg-subtle); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+
+    .view { flex: 1; min-height: 0; display: none; }
+    .view.active { display: flex; }
+
+    /* View 1: KB Retrieval & Inspector */
+    .sidebar {
+      width: 228px; flex-shrink: 0; background: var(--bg-subtle);
+      border-right: 1px solid var(--border-subtle); padding: 14px 12px; overflow-y: auto;
+    }
+    .facet-title {
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-muted); margin: 12px 6px 6px;
+    }
+    .facet-btn {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 8px; border: 1px solid transparent; border-radius: var(--radius);
+      background: transparent; font-size: 12px; color: var(--text-secondary); cursor: pointer; margin-bottom: 2px;
+    }
+    .facet-btn:hover { background: var(--bg-surface); color: var(--text-primary); }
+    .facet-btn.active { background: var(--bg-surface); border-color: var(--border-strong); color: var(--accent); font-weight: 500; }
+
+    .canvas { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .toolbar {
+      height: 38px; flex-shrink: 0; padding: 0 16px; border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .list-wrap { flex: 1; overflow-y: auto; padding: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px;
+      overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+    }
+    .card:hover { border-color: var(--border-strong); }
+    .card.selected { border-color: var(--accent); }
+    .card-img { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; display: block; border-bottom: 1px solid var(--border-subtle); }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+    .card-title { font-size: 13.5px; font-weight: 600; }
+    .card-sum { font-size: 12px; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 4px; }
+    .tag { font-size: 10.5px; padding: 1px 6px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 3px; color: var(--text-secondary); }
+
+    .inspector {
+      width: 450px; flex-shrink: 0; background: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle); display: flex; flex-direction: column; overflow: hidden;
+    }
+    .ins-head { padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
+    .ins-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .ins-foot { padding: 10px 16px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+    .field label { font-size: 11px; color: var(--text-secondary); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 6px 8px; font-size: 12px; background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius);
+    }
+    .out-box {
+      padding: 12px; background: var(--bg-subtle); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); font-size: 12px; white-space: pre-wrap; line-height: 1.65;
+    }
+    .hl { background: var(--accent-soft); color: var(--accent); padding: 0 3px; font-weight: 500; }
+
+    /* View 2: MCP JSON-RPC 2.0 Console */
+    .mcp-layout { flex: 1; display: grid; grid-template-columns: 280px 1fr 1fr; min-height: 0; }
+    .mcp-col { border-right: 1px solid var(--border-subtle); padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .mcp-col:last-child { border-right: none; }
+    pre.json-view {
+      flex: 1; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius);
+      padding: 12px; overflow: auto; font-size: 11.5px; line-height: 1.55;
+    }
+
+    /* View 3: Graph & AI Skill Endpoints */
+    .graph-pane { flex: 1; overflow-y: auto; padding: 24px; max-width: 1040px; margin: 0 auto; width: 100%; }
+    .rel-card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px;
+      padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: var(--text-primary); color: var(--bg-surface); padding: 6px 14px;
+      border-radius: var(--radius); font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 150ms;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../" class="brand" title="返回技域品牌展示页">
+      <img id="brandLogo" src="../assets/brand/jiyu-logo-light.svg" alt="技域" />
+      <span class="badge mono">KB & MCP WORKBENCH</span>
+    </a>
+    <nav class="tabs">
+      <button class="tab active" data-view="kb">资产检索与调试</button>
+      <button class="tab" data-view="mcp">MCP 协议控制台</button>
+      <button class="tab" data-view="graph">图谱与 AI 接入</button>
+    </nav>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="qInput" type="text" placeholder="检索 ID / 标题 / 标签 (⌘K)" />
+      </div>
+      <a class="btn" href="../">对外展示页</a>
+      <button class="btn" id="themeBtn">☾</button>
+    </div>
+  </header>
+
+  <!-- View 1: KB Retrieval -->
+  <main class="view active" id="view-kb">
+    <aside class="sidebar" id="facets"></aside>
+    <section class="canvas">
+      <div class="toolbar">
+        <span class="mono" style="font-size:12px;color:var(--text-secondary);">匹配 <strong id="cnt">0</strong> 条资产</span>
+        <span class="mono" style="font-size:11px;color:var(--text-muted);" id="repoSlug">--</span>
+      </div>
+      <div class="list-wrap"><div class="grid" id="grid"></div></div>
+    </section>
+    <aside class="inspector">
+      <div class="ins-head">
+        <div>
+          <div class="mono" id="insId" style="font-size:11px;color:var(--text-muted)">--</div>
+          <div id="insTitle" style="font-weight:600;">--</div>
+        </div>
+        <a id="insSrc" class="btn mono" style="font-size:11px;" target="_blank" rel="noopener">Git 源文件</a>
+      </div>
+      <div class="ins-body" id="insBody"></div>
+      <div class="ins-foot">
+        <span class="mono" id="insStat" style="font-size:11px;color:var(--text-muted)">--</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" id="btnCopyMcp">复制 MCP 调用</button>
+          <button class="btn btn-primary" id="btnCopyOut">复制结果</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- View 2: MCP Console -->
+  <main class="view" id="view-mcp">
+    <div class="mcp-layout">
+      <div class="mcp-col" style="background:var(--bg-subtle);">
+        <div class="facet-title" style="margin-top:0;">MCP Tools (JSON-RPC 2.0)</div>
+        <button class="facet-btn active" data-tool="list_assets"><span>list_assets</span><span class="mono">GET</span></button>
+        <button class="facet-btn" data-tool="search_assets"><span>search_assets</span><span class="mono">QUERY</span></button>
+        <button class="facet-btn" data-tool="get_asset"><span>get_asset</span><span class="mono">ITEM</span></button>
+        <button class="facet-btn" data-tool="render_asset"><span>render_asset</span><span class="mono">RENDER</span></button>
+        <button class="facet-btn" data-tool="get_related_graph"><span>get_related_graph</span><span class="mono">GRAPH</span></button>
+        <div class="facet-title">MCP Resources</div>
+        <button class="facet-btn" data-tool="read_registry_resource"><span>jiyu://registry/index</span><span class="mono">URI</span></button>
+      </div>
+      <div class="mcp-col">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong class="mono" id="mcpToolName">tools/call · list_assets</strong>
+          <button class="btn btn-primary" id="btnRunMcp">执行 JSON-RPC</button>
+        </div>
+        <div class="field">
+          <label>JSON-RPC Request Payload (可编辑参数)</label>
+          <textarea id="mcpReq" rows="12" class="mono"></textarea>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-muted);">
+          本控制台在浏览器内存直连 <code>registries/</code> 模拟与本地 <code>mcp-server/server.mjs</code> 一致的协议返回结构。
+        </div>
+      </div>
+      <div class="mcp-col">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong class="mono">JSON-RPC Response</strong>
+          <span class="mono" id="mcpLatency" style="font-size:11px;color:var(--text-muted);">--</span>
+        </div>
+        <pre class="json-view mono" id="mcpRes">{}</pre>
+      </div>
+    </div>
+  </main>
+
+  <!-- View 3: Graph & AI Integration -->
+  <main class="view" id="view-graph">
+    <div class="graph-pane">
+      <h2 style="font-size:16px;margin-bottom:8px;">双链知识图谱（点击节点跳转调试）</h2>
+      <div id="graphList" style="margin-bottom:24px;"></div>
+      <h2 style="font-size:16px;margin-bottom:8px;">Gemini / ChatGPT Skill 实时接口端点</h2>
+      <p style="color:var(--text-secondary);margin-bottom:10px;">部署至 GitHub Pages 后，直接将以下只读 JSON 端点配置到 ChatGPT Custom GPT Actions（见仓库 <code>ai-skills/chatgpt-gpt/openapi.json</code>）或 Gemini Skill：</p>
+      <pre class="json-view mono" id="endpointsBox"></pre>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../registries/bundle.js"></script>
+  <script>
+    const W = { config: null, items: [], details: {}, filters: {}, q: '', selId: null, vars: {}, tool: 'list_assets' };
+
+    async function init() {
+      try {
+        const [cRes, iRes] = await Promise.all([fetch('../workbench.config.json'), fetch('../registries/index.json')]);
+        if (!cRes.ok || !iRes.ok) throw new Error('fallback');
+        W.config = await cRes.json();
+        W.items = (await iRes.json()).items || [];
+      } catch {
+        if (window.__JIYU_BOOTSTRAP__) {
+          W.config = window.__JIYU_BOOTSTRAP__.config;
+          W.items = window.__JIYU_BOOTSTRAP__.index.items;
+          W.details = window.__JIYU_BOOTSTRAP__.items;
+        }
+      }
+      document.getElementById('repoSlug').textContent = W.config.brand.repo;
+      W.selId = W.items[0]?.id;
+      renderAll();
+      if (W.selId) selectItem(W.selId);
+      setMcpTool('list_assets');
+      renderEndpoints();
+    }
+
+    async function getDetail(id) {
+      if (W.details[id]) return W.details[id];
+      const r = await fetch(`../registries/items/${id}.json`);
+      const d = await r.json();
+      W.details[id] = d;
+      return d;
+    }
+
+    function filtered() {
+      return W.items.filter(i => {
+        if (W.q) {
+          const hay = `${i.id} ${i.title} ${i.summary} ${(i.tags||[]).join(' ')}`.toLowerCase();
+          if (!hay.includes(W.q.toLowerCase())) return false;
+        }
+        for (const [k, v] of Object.entries(W.filters)) if (v && i.facets[k] !== v) return false;
+        return true;
+      });
+    }
+
+    function renderFacets() {
+      const el = document.getElementById('facets'); el.innerHTML = '';
+      for (const f of W.config.facets) {
+        const counts = {};
+        for (const i of W.items) { const v = i.facets[f.key]; if (v) counts[v] = (counts[v] || 0) + 1; }
+        const h = document.createElement('div'); h.className = 'facet-title'; h.textContent = f.label; el.appendChild(h);
+        const all = document.createElement('button');
+        all.className = `facet-btn ${!W.filters[f.key] ? 'active' : ''}`;
+        all.innerHTML = `<span>全部</span><span class="mono">${W.items.length}</span>`;
+        all.onclick = () => { delete W.filters[f.key]; renderAll(); };
+        el.appendChild(all);
+        for (const [v, c] of Object.entries(counts)) {
+          const b = document.createElement('button');
+          b.className = `facet-btn ${W.filters[f.key] === v ? 'active' : ''}`;
+          b.innerHTML = `<span>${v}</span><span class="mono">${c}</span>`;
+          b.onclick = () => { W.filters[f.key] = v; renderAll(); };
+          el.appendChild(b);
+        }
+      }
+    }
+
+    function renderGrid() {
+      const list = filtered();
+      document.getElementById('cnt').textContent = list.length;
+      const g = document.getElementById('grid'); g.innerHTML = '';
+      for (const i of list) {
+        const c = document.createElement('div');
+        c.className = `card ${i.id === W.selId ? 'selected' : ''}`;
+        const img = i.cover ? `<img class="card-img" src="${i.cover.thumbUrl}" alt="${i.cover.alt}" loading="lazy" />` : '';
+        const met = i.metrics?.estSeconds ? `${i.metrics.estSeconds}s` : `${i.metrics?.tokens || 0} tok`;
+        c.innerHTML = `${img}<div class="card-body"><div class="card-meta mono"><span>${i.id}</span><span>${met}</span></div><div class="card-title">${i.title}</div><div class="card-sum">${i.summary}</div><div class="tags">${(i.tags||[]).slice(0,3).map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`;
+        c.onclick = () => selectItem(i.id);
+        g.appendChild(c);
+      }
+    }
+
+    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    async function selectItem(id) {
+      W.selId = id; renderGrid();
+      const d = await getDetail(id);
+      W.vars = {}; for (const v of (d.variables || [])) W.vars[v.key] = v.defaultValue;
+      document.getElementById('insId').textContent = `${d.id} · ${d.facets.domain} / ${d.facets.category}`;
+      document.getElementById('insTitle').textContent = d.title;
+      document.getElementById('insSrc').href = `https://github.com/${W.config.brand.repo}/blob/main/${d.sourcePath}`;
+
+      const body = document.getElementById('insBody'); body.innerHTML = '';
+      if (d.gallery?.length) {
+        const img = document.createElement('img');
+        img.src = d.gallery[0].fullUrl; img.style.cssText = 'width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--border-subtle);border-radius:4px;';
+        body.appendChild(img);
+      }
+      if (d.related?.length) {
+        const rel = document.createElement('div'); rel.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;align-items:center;';
+        rel.innerHTML = `<span style="font-size:11px;color:var(--text-muted);">关联节点:</span>`;
+        for (const r of d.related) {
+          const rb = document.createElement('button'); rb.className = 'btn mono'; rb.style.padding = '2px 7px'; rb.textContent = r;
+          rb.onclick = () => selectItem(r); rel.appendChild(rb);
+        }
+        body.appendChild(rel);
+      }
+      for (const v of (d.variables || [])) {
+        const f = document.createElement('div'); f.className = 'field';
+        f.innerHTML = `<label>${v.label} <span class="mono">{{${v.key}}}</span></label>`;
+        let ctrl;
+        if (v.type === 'select') {
+          ctrl = document.createElement('select');
+          for (const o of v.options) { const op = document.createElement('option'); op.value = o; op.textContent = o; if (W.vars[v.key] === o) op.selected = true; ctrl.appendChild(op); }
+        } else { ctrl = document.createElement('input'); ctrl.value = W.vars[v.key] || ''; }
+        ctrl.oninput = (e) => { W.vars[v.key] = e.target.value; updateOut(d); };
+        f.appendChild(ctrl); body.appendChild(f);
+      }
+      const out = document.createElement('div'); out.id = 'insOut'; out.className = 'out-box mono'; body.appendChild(out);
+      updateOut(d);
+    }
+
+    function updateOut(d) {
+      let html = esc(d.body), plain = d.body;
+      for (const v of (d.variables || [])) {
+        const val = W.vars[v.key] ?? v.defaultValue;
+        html = html.replaceAll(`{{${v.key}}}`, `<span class="hl">${esc(val)}</span>`);
+        plain = plain.replaceAll(`{{${v.key}}}`, val);
+      }
+      document.getElementById('insOut').innerHTML = html;
+      const chars = plain.replace(/\s+/g, '').length;
+      document.getElementById('insStat').textContent = d.kind === 'text-template'
+        ? `${chars} 字 · ~${Math.max(3, Math.round(chars / 4.5))}s`
+        : `${plain.length} chars · ~${Math.round(plain.length / 3.5)} tok`;
+    }
+
+    function renderGraph() {
+      const el = document.getElementById('graphList'); el.innerHTML = '';
+      for (const i of W.items) {
+        const row = document.createElement('div'); row.className = 'rel-card';
+        const relBtns = (i.related || []).map(r => `<button class="btn mono" onclick="jumpTo('${r}')">→ ${r}</button>`).join(' ');
+        row.innerHTML = `<div><div class="mono" style="font-size:11px;color:var(--accent);">${i.id} · ${i.facets.domain}</div><strong>${i.title}</strong></div><div style="display:flex;gap:6px;">${relBtns}</div>`;
+        el.appendChild(row);
+      }
+    }
+
+    function jumpTo(id) {
+      switchView('kb'); selectItem(id);
+    }
+
+    function renderEndpoints() {
+      const base = W.config.brand.pagesUrl;
+      document.getElementById('endpointsBox').textContent = JSON.stringify({
+        showcase_url: `${base}/`,
+        workbench_url: `${base}/workbench/`,
+        registry_index_json: `${base}/registries/index.json`,
+        asset_detail_template: `${base}/registries/items/{id}.json`,
+        local_mcp_command: "node mcp-server/server.mjs"
+      }, null, 2);
+    }
+
+    function setMcpTool(name) {
+      W.tool = name;
+      document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === name));
+      document.getElementById('mcpToolName').textContent = name === 'read_registry_resource' ? 'resources/read' : `tools/call · ${name}`;
+      const samples = {
+        list_assets: { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "list_assets", arguments: { domain: "" } } },
+        search_assets: { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "search_assets", arguments: { query: "混凝土" } } },
+        get_asset: { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "get_asset", arguments: { id: W.selId || "PA-001" } } },
+        render_asset: { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "render_asset", arguments: { id: "PA-001", variables: { subject: "钛合金机械键盘" } } } },
+        get_related_graph: { jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "get_related_graph", arguments: { id: "PA-001" } } },
+        read_registry_resource: { jsonrpc: "2.0", id: 6, method: "resources/read", params: { uri: "jiyu://registry/index" } }
+      };
+      document.getElementById('mcpReq').value = JSON.stringify(samples[name], null, 2);
+      runMcp();
+    }
+
+    async function runMcp() {
+      const t0 = performance.now();
+      try {
+        const req = JSON.parse(document.getElementById('mcpReq').value);
+        let result;
+        if (req.method === 'resources/read') {
+          result = { contents: [{ uri: req.params.uri, mimeType: "application/json", text: JSON.stringify({ total: W.items.length, items: W.items }) }] };
+        } else {
+          const { name, arguments: args = {} } = req.params;
+          if (name === 'list_assets') {
+            const out = args.domain ? W.items.filter(i => i.facets.domain === args.domain) : W.items;
+            result = { total: out.length, items: out.map(i => ({ id: i.id, title: i.title, domain: i.facets.domain, category: i.facets.category })) };
+          } else if (name === 'search_assets') {
+            const q = (args.query || '').toLowerCase();
+            const out = W.items.filter(i => `${i.id} ${i.title} ${i.summary} ${(i.tags||[]).join(' ')}`.toLowerCase().includes(q));
+            result = { query: args.query, total: out.length, items: out };
+          } else if (name === 'get_asset') {
+            result = await getDetail(args.id);
+          } else if (name === 'render_asset') {
+            const d = await getDetail(args.id);
+            let text = d.body;
+            for (const v of (d.variables || [])) text = text.replaceAll(`{{${v.key}}}`, (args.variables && args.variables[v.key]) ?? v.defaultValue);
+            result = { id: d.id, title: d.title, rendered: text };
+          } else if (name === 'get_related_graph') {
+            const d = await getDetail(args.id);
+            result = { source: d.id, related: (d.related || []).map(rid => W.items.find(x => x.id === rid)).filter(Boolean) };
+          }
+        }
+        document.getElementById('mcpRes').textContent = JSON.stringify({ jsonrpc: "2.0", id: req.id, result }, null, 2);
+      } catch (err) {
+        document.getElementById('mcpRes').textContent = JSON.stringify({ jsonrpc: "2.0", error: { code: -32602, message: err.message } }, null, 2);
+      }
+      document.getElementById('mcpLatency').textContent = `${(performance.now() - t0).toFixed(1)} ms`;
+    }
+
+    function renderAll() { renderFacets(); renderGrid(); renderGraph(); }
+    function switchView(v) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+      document.querySelectorAll('.view').forEach(x => x.classList.toggle('active', x.id === `view-${v}`));
+    }
+    function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800); }
+
+    document.querySelectorAll('.tab').forEach(b => b.onclick = () => switchView(b.dataset.view));
+    document.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => setMcpTool(b.dataset.tool));
+    document.getElementById('btnRunMcp').onclick = runMcp;
+    document.getElementById('qInput').oninput = (e) => { W.q = e.target.value; renderGrid(); };
+    document.getElementById('themeBtn').onclick = () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      document.getElementById('brandLogo').src = next === 'dark' ? '../assets/brand/jiyu-logo-dark.svg' : '../assets/brand/jiyu-logo-light.svg';
+    };
+    document.getElementById('btnCopyOut').onclick = async () => {
+      const d = await getDetail(W.selId);
+      let plain = d.body; for (const v of (d.variables || [])) plain = plain.replaceAll(`{{${v.key}}}`, W.vars[v.key] ?? v.defaultValue);
+      navigator.clipboard.writeText(plain); toast('已复制渲染结果');
+    };
+    document.getElementById('btnCopyMcp').onclick = () => {
+      const call = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "render_asset", arguments: { id: W.selId, variables: W.vars } } }, null, 2);
+      navigator.clipboard.writeText(call); toast('已复制 JSON-RPC 调用载荷');
+    };
+    window.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.getElementById('qInput').focus(); }
+    });
+
+    init();
+  </script>
+</body>
+</html>

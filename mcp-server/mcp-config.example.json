@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "jiyu-kb": {
+      "command": "node",
+      "args": [
+        "/ABSOLUTE/PATH/TO/jiyu-kb-workbench/mcp-server/server.mjs"
+      ]
+    }
+  }
+}

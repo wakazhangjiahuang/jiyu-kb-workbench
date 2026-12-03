@@ -1,0 +1,75 @@
+{
+  "id": "PA-001",
+  "title": "极简工业产品棚拍质感",
+  "summary": "中性暖灰无缝背景与顶侧漫反射柔光，锁定精密金属与哑光材质的商业主图出图标准。",
+  "kind": "prompt-composer",
+  "facets": {
+    "domain": "视觉提示词",
+    "category": "商业产品",
+    "difficulty": "进阶"
+  },
+  "tags": [
+    "棚拍质感",
+    "商业海报",
+    "1:1构图"
+  ],
+  "related": [
+    "PA-002",
+    "SCR-001"
+  ],
+  "updatedAt": "2026-12-03",
+  "metrics": {
+    "tokens": 168,
+    "vars": 3
+  },
+  "cover": {
+    "thumbUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+    "fullUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=90",
+    "aspectRatio": "16:10",
+    "alt": "极简工业产品棚拍主图样张"
+  },
+  "body": "Commercial studio product photography of {{subject}}, resting on {{backdrop}}. Soft diffused key light from top-left, subtle natural contact shadow, crisp industrial edges, ultra-clean editorial composition, single frame, no collage, no watermark, no floating text. Aspect ratio {{ratio}}, shot on 85mm macro lens, f/5.6, Swiss editorial minimalism.",
+  "variables": [
+    {
+      "key": "subject",
+      "label": "产品主体",
+      "type": "text",
+      "defaultValue": "哑光阳极氧化铝智能腕表"
+    },
+    {
+      "key": "backdrop",
+      "label": "背景材质",
+      "type": "select",
+      "defaultValue": "中性暖灰无缝纸(#F2F1EE)",
+      "options": [
+        "中性暖灰无缝纸(#F2F1EE)",
+        "纯白(#FFFFFF)棚拍背景",
+        "细颗粒微水泥台面"
+      ]
+    },
+    {
+      "key": "ratio",
+      "label": "画幅比例",
+      "type": "select",
+      "defaultValue": "1:1 (2048x2048)",
+      "options": [
+        "1:1 (2048x2048)",
+        "16:9 (横版主视觉)",
+        "4:5 (社媒竖版)"
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "label": "基准样张",
+      "fullUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=90",
+      "thumbUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "label": "暗调高对比光影变体",
+      "fullUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1600&q=90",
+      "thumbUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1600&q=90"
+    }
+  ],
+  "sourcePath": "domains/prompt-atlas/pa-001.md"
+}

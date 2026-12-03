@@ -1,0 +1,47 @@
+{
+  "id": "SCR-002",
+  "title": "痛点复现 + 三步工程解法",
+  "summary": "先精准复现受众高频受挫瞬间，再以「去冗余、建契约、闭环验证」三步交付可落地方法论。",
+  "kind": "text-template",
+  "facets": {
+    "domain": "口播结构",
+    "category": "干货拆解",
+    "difficulty": "进阶"
+  },
+  "tags": [
+    "干货教学",
+    "三段式",
+    "高收藏"
+  ],
+  "related": [
+    "SCR-001",
+    "PA-002"
+  ],
+  "updatedAt": "2026-12-03",
+  "metrics": {
+    "chars": 150,
+    "estSeconds": 33
+  },
+  "body": "是不是每次遇到「{{pain}}」，都觉得自己像在重复造轮子？\n其实解决起来只需要做对一件事：{{solution}}。\n第一步，把所有资料写成带标准 Frontmatter 的 Markdown；\n第二步，用零依赖脚本自动编译成轻量索引 JSON；\n第三步，对外发极简品牌展示页，对内用 MCP 直连 Gemini 和 ChatGPT 随时检索调用。\n按这三步落地，{{outcome}}。",
+  "variables": [
+    {
+      "key": "pain",
+      "label": "高频痛点",
+      "type": "text",
+      "defaultValue": "每次新增资料都要重改前端代码"
+    },
+    {
+      "key": "solution",
+      "label": "核心方法",
+      "type": "text",
+      "defaultValue": "Git 资产清单与双端视图彻底解耦"
+    },
+    {
+      "key": "outcome",
+      "label": "量化结果",
+      "type": "text",
+      "defaultValue": "新项目上线周期从 3 天压缩到 10 分钟"
+    }
+  ],
+  "sourcePath": "domains/spoken-script/scr-002.md"
+}

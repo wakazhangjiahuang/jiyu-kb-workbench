@@ -1,0 +1,75 @@
+{
+  "id": "PA-004",
+  "title": "高级编辑风静物与材质研究",
+  "summary": "面向品牌视觉画册的微距材质静物构图，突出纸张纤维、陶瓷釉面与金属拉丝的真实触感。",
+  "kind": "prompt-composer",
+  "facets": {
+    "domain": "视觉提示词",
+    "category": "品牌视觉",
+    "difficulty": "基础"
+  },
+  "tags": [
+    "材质研究",
+    "画册静物",
+    "极简构图"
+  ],
+  "related": [
+    "PA-001",
+    "PA-003"
+  ],
+  "updatedAt": "2026-12-03",
+  "metrics": {
+    "tokens": 154,
+    "vars": 3
+  },
+  "cover": {
+    "thumbUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80",
+    "fullUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=90",
+    "aspectRatio": "16:10",
+    "alt": "极简材质与光影静物研究样张"
+  },
+  "body": "Editorial still life study focusing on {{material}}, shot from {{angle}}. Color palette: {{palette}}. Crisp tactile surface detail, natural window side light, balanced negative space, museum archival photography aesthetic, single frame, no watermark.",
+  "variables": [
+    {
+      "key": "material",
+      "label": "核心材质",
+      "type": "text",
+      "defaultValue": "粗陶釉面与原色棉麻纸张"
+    },
+    {
+      "key": "angle",
+      "label": "拍摄角度",
+      "type": "select",
+      "defaultValue": "45度自然俯拍",
+      "options": [
+        "45度自然俯拍",
+        "90度垂直平铺(Flat Lay)",
+        "低角度侧逆光"
+      ]
+    },
+    {
+      "key": "palette",
+      "label": "色彩基调",
+      "type": "select",
+      "defaultValue": "大地暖灰与单一朱红点缀",
+      "options": [
+        "大地暖灰与单一朱红点缀",
+        "极简黑白灰高反差",
+        "低饱和莫兰迪冷灰"
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "label": "基准样张",
+      "fullUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=90",
+      "thumbUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "label": "高键明亮静物变体",
+      "fullUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1600&q=90",
+      "thumbUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1600&q=90"
+    }
+  ],
+  "sourcePath": "domains/prompt-atlas/pa-004.md"
+}
