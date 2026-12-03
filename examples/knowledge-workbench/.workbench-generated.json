@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "revision": "21e008c1ca2d9cb30b0b4639aef692b944272e625aab163dc4db632166fa9574",
+  "files": [
+    ".github/workflows/deploy-pages.yml",
+    ".gitignore",
+    ".nojekyll",
+    "README.md",
+    "assets/deploy-pages.yml",
+    "assets/site.css",
+    "assets/site.js",
+    "assets/templates/jiyu.css",
+    "assets/templates/ops-sop.css",
+    "domains/guide.md",
+    "domains/template.md",
+    "index.html",
+    "knowledge.json",
+    "package.json",
+    "registries/bundle.js",
+    "registries/index.json",
+    "registries/items/guide.json",
+    "registries/items/template.json",
+    "scripts/build-registry.mjs",
+    "scripts/workbench.py",
+    "workbench.config.json",
+    "workbench/content.html",
+    "workbench/index.html",
+    "workbench/sop-preview.html"
+  ]
+}

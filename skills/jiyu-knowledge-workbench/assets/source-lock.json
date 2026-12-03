@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "primary": {
+    "repo": "wakazhangjiahuang/jiyu-kb-workbench",
+    "manifest": "skill-library.json",
+    "entrypoint": "skills/jiyu-knowledge-workbench/SKILL.md",
+    "ref": "main",
+    "templateBaseline": "2dd832312f35577fb532e98068b830a2e271d4f3"
+  },
+  "sample": {
+    "repo": "wakazhangjiahuang/ops-sop-kb-workbench",
+    "baseline": "d6b3430272064ddd8369b48a2704e1954dc3dbac",
+    "contentPage": "https://wakazhangjiahuang.github.io/ops-sop-kb-workbench/workbench/sop-preview.html"
+  },
+  "templates": {
+    "ops-sop": {
+      "sourceFile": "index.html",
+      "sourceGitBlob": "c236302f48f24248287a43ff2eaf3ba6244309df",
+      "adaptedCssSha256": "0035f22517611637122431b9d2808c6a3b7d2ae749f20c234c4d9254a8d369f0",
+      "kind": "reviewed visual adaptation; no sample business content copied"
+    },
+    "jiyu": {
+      "sourceFile": "index.html",
+      "sourceGitBlob": "bed8607b9393e65539ae1821a5524e7807a1e609",
+      "adaptedCssSha256": "abfe72052af21bbb24eec72bae97780f91ed4ae2862715b73f8bf6f49d0c68ca",
+      "kind": "reviewed visual adaptation; no sample business content copied"
+    }
+  }
+}

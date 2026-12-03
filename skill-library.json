@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "name": "JIYU Skill and template library",
+  "version": "1.0.0",
+  "primaryRepo": "wakazhangjiahuang/jiyu-kb-workbench",
+  "skills": [
+    {
+      "name": "jiyu-knowledge-workbench",
+      "version": "1.0.0",
+      "entrypoint": "skills/jiyu-knowledge-workbench/SKILL.md",
+      "rules": [
+        "skills/jiyu-knowledge-workbench/references/content-contract.md",
+        "skills/jiyu-knowledge-workbench/references/templates.md",
+        "skills/jiyu-knowledge-workbench/references/commands.md",
+        "skills/jiyu-knowledge-workbench/references/github-delivery.md"
+      ],
+      "sourceLock": "skills/jiyu-knowledge-workbench/assets/source-lock.json",
+      "templateAssets": [
+        "skills/jiyu-knowledge-workbench/assets/site.css",
+        "skills/jiyu-knowledge-workbench/assets/site.js",
+        "skills/jiyu-knowledge-workbench/assets/templates/ops-sop.css",
+        "skills/jiyu-knowledge-workbench/assets/templates/jiyu.css"
+      ],
+      "sampleModel": "skills/jiyu-knowledge-workbench/assets/minimal-knowledge.json",
+      "builder": "skills/jiyu-knowledge-workbench/scripts/workbench.py"
+    }
+  ],
+  "examples": {
+    "jiyu": "https://wakazhangjiahuang.github.io/jiyu-kb-workbench/",
+    "opsSop": "https://wakazhangjiahuang.github.io/ops-sop-kb-workbench/workbench/sop-preview.html",
+    "newSkillDemo": "https://wakazhangjiahuang.github.io/jiyu-kb-workbench/examples/knowledge-workbench/"
+  }
+}

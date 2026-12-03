@@ -1,0 +1,4 @@
+interface:
+  display_name: "资料重构与知识网站生成"
+  short_description: "读取附件与 GitHub 资料，按模板深度整理并生成知识网站、仓库和独立网页链接"
+  default_prompt: "使用 $jiyu-knowledge-workbench，把本轮资料或 GitHub 链接整理成可阅读、可检索、可操作的知识网站，按所选模板完成仓库构建、部署和独立 URL 验收。"

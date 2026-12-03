@@ -1,0 +1,9 @@
+{
+  "brand": {
+    "name": "资料知识库示例",
+    "repo": "wakazhangjiahuang/jiyu-kb-workbench",
+    "pagesUrl": "https://wakazhangjiahuang.github.io/jiyu-kb-workbench/examples/knowledge-workbench"
+  },
+  "template": "ops-sop",
+  "revision": "21e008c1ca2d9cb30b0b4639aef692b944272e625aab163dc4db632166fa9574"
+}

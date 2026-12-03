@@ -64,3 +64,12 @@ GitHub Pages 部署成功后不会自动写入右侧边栏，任选以下一种�
 - **Gemini（Gem / Skill）**：直接导入 `ai-skills/gemini/SKILL.md`，日后丢进零散资料即可一键生成 CI 合规的 `domains/*.md`。
 - **ChatGPT（Custom GPT Actions）**：粘贴 `ai-skills/chatgpt-gpt/instructions.md` 并导入 `openapi.json`，无需后端服务器即可让 GPT 实时读取你的 GitHub Pages 知识库。
 - **本地 Agent / Cursor / OpenClaw（MCP）**：使用 `mcp-server/mcp-config.example.json` 一键挂载本地 `stdio` MCP 服务。
+
+
+## 资料重构与知识网站生成 Skill
+
+- [Skill 入口](skills/jiyu-knowledge-workbench/SKILL.md)：深度整理附件与 GitHub 资料，选择模板，生成完整内容页、检索工作台，并执行授权的仓库部署与 URL 验收。
+- [资料与模板路由](skill-library.json)：指向本版本规则、模板资源及构建程序。
+- [生成器实际示例](https://wakazhangjiahuang.github.io/jiyu-kb-workbench/examples/knowledge-workbench/)：构造资料示例，包含完整内容、检索、详情开关和本浏览器核对记录。
+
+现有技域展示页和存量知识仍保持原入口。示例核对记录仅保存在本浏览器，不是团队在线同步。
