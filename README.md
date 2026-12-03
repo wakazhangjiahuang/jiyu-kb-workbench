@@ -5,8 +5,8 @@
 </p>
 
 一套前后端彻底解耦、单一数据源驱动的 **GitHub 知识库双界面系统**：
-- **链接 1（对外独立品牌展示页）**：`https://<你的用户名>.github.io/<仓库名>/` — 极简瑞士编辑排版、零后台杂质，专注样张画廊、A/B 变体对照与变量在线试炼。
-- **链接 2（对内知识检索与 MCP 工作台）**：`https://<你的用户名>.github.io/<仓库名>/workbench/` — 多维筛选、双链图谱、JSON-RPC 2.0 协议控制台与 AI 端点清单。
+- **链接 1（对外独立品牌展示页 / 仓库右侧边栏主链接）**：`https://wakazhangjiahuang.github.io/jiyu-kb-workbench/` — 极简瑞士编辑排版、零后台杂质，专注样张画廊、A/B 变体对照与变量在线试炼。
+- **链接 2（对内知识检索与 MCP 工作台）**：`https://wakazhangjiahuang.github.io/jiyu-kb-workbench/workbench/` — 多维筛选、双链图谱、JSON-RPC 2.0 协议控制台与 AI 端点清单。
 
 ## 一、 仓库目录结构
 
@@ -25,27 +25,40 @@ jiyu-kb-workbench/
 │   ├── gemini/SKILL.md                  # Gemini Skill / Gem 系统指令
 │   └── chatgpt-gpt/                     # ChatGPT Custom GPT 指令 + OpenAPI 3.1.0 Schema
 ├── .github/workflows/deploy-pages.yml   # Push 到 main 自动校验、编译并发布双页面
+├── DEPLOY_PROMPT.md                     # 发给 GPT / Codex / Cursor 的一键部署与边栏链接 Prompt
+├── AI_SKILL_INTEGRATION.md              # Gemini / ChatGPT Skill 与 MCP 接入指南
 └── workbench.config.json                # 品牌、仓库路径、强调色与筛选维度配置
 ```
 
 ## 二、 3 分钟部署到 GitHub（生成 2 个独立在线链接）
 
-1. 在 GitHub 新建仓库（例如 `jiyu-kb-workbench`），将 `workbench.config.json` 与 `ai-skills/chatgpt-gpt/openapi.json` 中的仓库名替换为你的实际仓库名。
-2. 在解压后的根目录执行：
+1. 将解压后的全部文件推送到仓库根目录（或直接使用 [`DEPLOY_PROMPT.md`](./DEPLOY_PROMPT.md) 交给 GPT / Agent 自动完成）：
    ```bash
    git init
    git add .
    git commit -m "chore: init JIYU dual-surface kb workbench"
    git branch -M main
-   git remote add origin https://github.com/wakazhangjiahuang/<你的仓库名>.git
+   git remote add origin https://github.com/wakazhangjiahuang/jiyu-kb-workbench.git
    git push -u origin main
    ```
-3. 打开仓库 **Settings -> Pages -> Build and deployment -> Source**，选择 **GitHub Actions**。
-4. 等待 Actions 绿灯通过，即可获得两个独立链接：
-   - 对外品牌展示页：`https://wakazhangjiahuang.github.io/<你的仓库名>/`
-   - 知识检索与 MCP 台：`https://wakazhangjiahuang.github.io/<你的仓库名>/workbench/`
+2. 打开仓库 **Settings -> Pages -> Build and deployment -> Source**，选择 **GitHub Actions**。
+3. 等待 Actions 绿灯通过，即可获得两个独立链接：
+   - 对外品牌展示页：`https://wakazhangjiahuang.github.io/jiyu-kb-workbench/`
+   - 知识检索与 MCP 台：`https://wakazhangjiahuang.github.io/jiyu-kb-workbench/workbench/`
 
-## 三、 连接 Gemini 与 ChatGPT 作为你的专属资料整理 Skill
+## 三、 在 GitHub 仓库右侧边栏「关于（About）」显示展示链接
+
+GitHub Pages 部署成功后不会自动写入右侧边栏，任选以下一种方式即可挂出：
+
+- **网页端（10 秒）**：进入仓库主页 → 点击右侧 **「关于（About）」** 旁的齿轮图标（⚙️）→ 勾选 **「Use your GitHub Pages website」**（或填入 `https://wakazhangjiahuang.github.io/jiyu-kb-workbench/`）→ 点击 **Save changes**。
+- **命令行（`gh` CLI）**：
+  ```bash
+  gh repo edit wakazhangjiahuang/jiyu-kb-workbench \
+    --homepage "https://wakazhangjiahuang.github.io/jiyu-kb-workbench/" \
+    --description "技域 (JIYU) — 双独立链接 GitHub 知识库（对外品牌展示页 + 知识检索与 MCP 工作台）"
+  ```
+
+## 四、 连接 Gemini 与 ChatGPT 作为你的专属资料整理 Skill
 
 详见仓库内的 [`AI_SKILL_INTEGRATION.md`](./AI_SKILL_INTEGRATION.md)，包含：
 - **Gemini（Gem / Skill）**：直接导入 `ai-skills/gemini/SKILL.md`，日后丢进零散资料即可一键生成 CI 合规的 `domains/*.md`。
